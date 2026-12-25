@@ -1,0 +1,29 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
+
+# Keil MDK build output
+STM32/**/MDK-ARM/Objects/
+STM32/**/MDK-ARM/Listings/
+*.uvguix.*
+*.o
+*.d
+*.axf
+*.hex
+*.map
+*.lst
+*.htm
+*.lnp
+*.dep
+
+# Credentials (use wifi_identifiants.example.h as a template)
+STM32/**/wifi_identifiants.h
+
+# Large local datasets
+JetsonNano/dataset/*
+!JetsonNano/dataset/templates/

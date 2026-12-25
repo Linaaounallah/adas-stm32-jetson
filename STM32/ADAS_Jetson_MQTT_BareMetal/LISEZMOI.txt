@@ -1,0 +1,10 @@
+ADAS - supervision Jetson / ESP32 / HiveMQ, sans FreeRTOS ni CAN.
+1. Extraire; ouvrir MDK-ARM/ADAS_Jetson_MQTT.uvprojx dans Keil (Arm Compiler 6 + STM32F4xx pack).
+2. Copier Core/Inc/wifi_identifiants.example.h en wifi_identifiants.h, puis renseigner SSID, mot de passe, IPv4 PC. Configuration reprise du fichier fourni : conserver le ZIP privé s'il contient un mot de passe réel.
+3. ESP32: PC10 TX -> GPIO16 RX, PC11 RX <- GPIO17 TX, GND commun; VIN 5 V si carte compatible. Jetson TX UART 3,3 V -> PA3 RX, GND commun (PA2 TX facultatif vers RX Jetson).
+4. F7, F8, reset. ESP-AT 115200 8N1. Lancer HiveMQ port 1883, autoriser le réseau local dans le pare-feu.
+5. Node-RED: importer Node-RED/vision_mqtt.json, Deploy. Requiert node-red-dashboard (legacy). Ouvrir http://localhost:1880/ui. Broker localhost:1883, topic adas/etat. Désactiver anciens flows concurrents/incompatibles si besoin.
+6. Jetson: dans JetsonNano, python3 main.py --port /dev/ttyTHS1 (adapter au port réel). Sans --port, simulation seulement. Vérifier UART et console série Jetson.
+LED bleue PD15 : allumée après succès de CWJAP, éteinte à la notification WIFI DISCONNECT et au début de chaque tentative de reconnexion. Autotest bleu/orange/rouge pendant 1 seconde. LED verte: ligne Jetson valide reçue depuis moins de 1 s. Orange: publication MQTT réussie; rouge: nombre de clignotements 1=AT/init, 2=Wi-Fi, 3=MQTT connexion, 4=publication. Reconnexion automatique. Sans Jetson, MQTT doit fonctionner, verte éteinte.
+JSON: panneau (texte NONE/STOP/vitesse), confiance (0..100), jetson (0/1), esp32 (1). Pas de données CAN inventées; pas de commande moteur. La version Jetson actuelle ne transmet que vitesses et STOP (autres labels -> NONE).
+Sources: ESP32_AT_BareMetal validé par utilisateur; JetsonNano.zip uart_communication/link.py et main.py; uart.c, esp32_at.c, wifi_identifiants.h, adas_dashboard_dark_modern.json fournis.
